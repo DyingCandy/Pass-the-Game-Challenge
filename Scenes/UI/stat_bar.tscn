@@ -1,0 +1,253 @@
+[gd_scene format=3 uid="uid://bxnvlnxfsme0x"]
+
+[ext_resource type="Script" uid="uid://f2qmksfn5xo1" path="res://Scripts/UI/stat_bar.gd" id="1_5o2oc"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5o2oc"]
+bg_color = Color(0.101960786, 0.101960786, 0.101960786, 1)
+
+[node name="Stat bar" type="Control" unique_id=1852405719]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_5o2oc")
+
+[node name="statpoints" type="HBoxContainer" parent="." unique_id=771401725]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -298.79688
+offset_right = 298.79688
+offset_bottom = 35.0
+grow_horizontal = 2
+
+[node name="statpoint1" type="Panel" parent="statpoints" unique_id=1949867106]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_5o2oc")
+
+[node name="statpoint1" type="Label" parent="statpoints/statpoint1" unique_id=997747402]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -28.0
+offset_top = -11.5
+offset_right = 28.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+text = "1"
+horizontal_alignment = 1
+
+[node name="statpoint2" type="Panel" parent="statpoints" unique_id=1408167890]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_5o2oc")
+
+[node name="statpoint2" type="Label" parent="statpoints/statpoint2" unique_id=1185253482]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -31.0
+offset_top = -11.5
+offset_right = 31.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+text = "2"
+horizontal_alignment = 1
+
+[node name="statpoint3" type="Panel" parent="statpoints" unique_id=237559253]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_5o2oc")
+
+[node name="statpoint3" type="Label" parent="statpoints/statpoint3" unique_id=2128914753]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -35.5
+offset_top = -11.5
+offset_right = 35.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+text = "3"
+horizontal_alignment = 1
+
+[node name="statpoint4" type="Panel" parent="statpoints" unique_id=1383991535]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_5o2oc")
+
+[node name="statpoint4" type="Label" parent="statpoints/statpoint4" unique_id=757191231]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -40.5
+offset_top = -11.5
+offset_right = 40.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+text = "4"
+horizontal_alignment = 1
+
+[node name="statpoint5" type="Panel" parent="statpoints" unique_id=23469713]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_5o2oc")
+
+[node name="statpoint5" type="Label" parent="statpoints/statpoint5" unique_id=1320598469]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -48.0
+offset_top = -11.5
+offset_right = 48.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+text = "5"
+horizontal_alignment = 1
+
+[node name="statpoint6" type="Panel" parent="statpoints" unique_id=1084250830]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_5o2oc")
+
+[node name="statpoint6" type="Label" parent="statpoints/statpoint6" unique_id=1928070847]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -58.0
+offset_top = -11.5
+offset_right = 58.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+text = "6"
+horizontal_alignment = 1
+
+[node name="statpoint7" type="Panel" parent="statpoints" unique_id=787552800]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_5o2oc")
+
+[node name="statpoint7" type="Label" parent="statpoints/statpoint7" unique_id=823200184]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -73.0
+offset_top = -11.5
+offset_right = 73.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+text = "7"
+horizontal_alignment = 1
+
+[node name="statpoint8" type="Panel" parent="statpoints" unique_id=455804826]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_5o2oc")
+
+[node name="statpoint8" type="Label" parent="statpoints/statpoint8" unique_id=180898472]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -98.0
+offset_top = -11.5
+offset_right = 98.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+text = "8"
+horizontal_alignment = 1
+
+[node name="statpoint9" type="Panel" parent="statpoints" unique_id=236700679]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_5o2oc")
+
+[node name="statpoint9" type="Label" parent="statpoints/statpoint9" unique_id=1348177851]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -148.0
+offset_top = -11.5
+offset_right = 148.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+text = "9"
+horizontal_alignment = 1
+
+[node name="statpoint10" type="Panel" parent="statpoints" unique_id=1968302259]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_5o2oc")
+
+[node name="statpoint10" type="Label" parent="statpoints/statpoint10" unique_id=538081521]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -298.5
+offset_top = -11.5
+offset_right = 298.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+text = "10"
+horizontal_alignment = 1
+
+[node name="Label" type="Label" parent="." unique_id=763694751]
+layout_mode = 0
+offset_left = 189.0
+offset_top = 1.0
+offset_right = 273.0
+offset_bottom = 24.0
+text = "Stat Points"

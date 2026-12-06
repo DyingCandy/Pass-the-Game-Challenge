@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://d3x4tbf23lmyj"]
+
+[ext_resource type="Script" uid="uid://ok681if8p2o7" path="res://Scripts/Entities/bullet.gd" id="1_j8civ"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tsxsc"]
+size = Vector2(30, 8)
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_11ei8"]
+
+[node name="Bullet" type="RigidBody2D" unique_id=444229061]
+collision_layer = 8
+collision_mask = 5
+contact_monitor = true
+max_contacts_reported = 1
+script = ExtResource("1_j8civ")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=652417371]
+shape = SubResource("RectangleShape2D_tsxsc")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1369006050]
+scale = Vector2(-29.42, 7)
+texture = SubResource("CanvasTexture_11ei8")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
