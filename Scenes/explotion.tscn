@@ -5,7 +5,7 @@
 
 [node name="explotion" type="Node2D" unique_id=994715986]
 script = ExtResource("1_173eh")
-dammageAmount = 2.0
+dammageAmount = 0.25
 radius = 60.0
 
 [node name="explotionTimer" type="Timer" parent="." unique_id=993537022]

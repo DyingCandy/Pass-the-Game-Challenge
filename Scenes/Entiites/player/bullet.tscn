@@ -1,26 +1,28 @@
 [gd_scene format=3 uid="uid://d3x4tbf23lmyj"]
 
 [ext_resource type="Script" uid="uid://ok681if8p2o7" path="res://Scripts/Entities/bullet.gd" id="1_j8civ"]
+[ext_resource type="Texture2D" uid="uid://7lkpmxgtpjiw" path="res://bullet-isolated-on-transparent-background-free-png.webp" id="2_f660n"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tsxsc"]
-size = Vector2(30, 8)
-
-[sub_resource type="CanvasTexture" id="CanvasTexture_11ei8"]
+size = Vector2(9, 8)
 
 [node name="Bullet" type="RigidBody2D" unique_id=444229061]
+physics_interpolation_mode = 2
 collision_layer = 8
 collision_mask = 5
 gravity_scale = 0.0
 contact_monitor = true
 max_contacts_reported = 1
-linear_damp = 4.0
 script = ExtResource("1_j8civ")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=652417371]
+position = Vector2(-10, 0)
+scale = Vector2(0.8259273, 0.43225113)
 shape = SubResource("RectangleShape2D_tsxsc")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1369006050]
-scale = Vector2(-29.42, 7)
-texture = SubResource("CanvasTexture_11ei8")
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=324636571]
+position = Vector2(-11, 0)
+scale = Vector2(0.010476983, -0.018607935)
+texture = ExtResource("2_f660n")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

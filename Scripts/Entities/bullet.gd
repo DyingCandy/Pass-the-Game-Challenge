@@ -1,8 +1,8 @@
 extends RigidBody2D
 
-
-
-
+func _ready() -> void:
+	linear_damp = 0
+	linear_damp_mode = RigidBody2D.DAMP_MODE_REPLACE
 
 func _on_body_entered(body: Node) -> void:
 	if body.is_in_group("player"):

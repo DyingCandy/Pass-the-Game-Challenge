@@ -1,17 +1,17 @@
 extends Node
 class_name HealthComponent
 
-signal health_changed(health: int, maxHealth: int)
+signal health_changed(health: float, maxHealth: float)
 signal die
 
-@export var maxHealth : int = 3
-var health : int
+@export var maxHealth : float = 3.0
+var health : float
 
 func _ready() -> void:
 	health = maxHealth
 
 
-func takeDamage(amount : int) -> void:
+func takeDamage(amount : float) -> void:
 	if amount <= 0:
 		return
 	

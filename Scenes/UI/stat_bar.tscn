@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://f2qmksfn5xo1" path="res://Scripts/UI/stat_bar.gd" id="1_5o2oc"]
 [ext_resource type="Texture2D" uid="uid://yh4ux1inssbx" path="res://pixil-frame-0.png" id="2_150fr"]
+[ext_resource type="Texture2D" uid="uid://c6plg8v7mhthh" path="res://images (1).png" id="3_0psdp"]
+[ext_resource type="Texture2D" uid="uid://dtx8jfm8hibl2" path="res://Screenshot 2026-12-07 235929.png" id="3_xebtu"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5o2oc"]
 content_margin_top = 5.0
@@ -30,20 +32,27 @@ shadow_color = Color(0.68307734, 0.6830774, 0.68307734, 0.6)
 bg_color = Color(0.8745098, 0.11372549, 0.40392157, 1)
 
 [node name="Stat bar" type="Control" unique_id=1852405719]
+texture_filter = 2
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = -86.0
+offset_right = 12.0
+offset_bottom = -86.0
 grow_horizontal = 2
 grow_vertical = 2
+scale = Vector2(0.9967402, 2.5837069)
 script = ExtResource("1_5o2oc")
 
 [node name="adrenalin" type="HSlider" parent="." unique_id=752348394]
 layout_mode = 0
-offset_left = 180.0
-offset_top = 20.0
-offset_right = 780.0
-offset_bottom = 60.0
+offset_left = 92.30088
+offset_top = 18.57796
+offset_right = 692.3009
+offset_bottom = 58.577957
+scale = Vector2(1.3563457, 1.5155742)
 theme_override_icons/grabber = ExtResource("2_150fr")
 theme_override_icons/grabber_highlight = ExtResource("2_150fr")
 theme_override_styles/slider = SubResource("StyleBoxFlat_5o2oc")
@@ -53,12 +62,26 @@ max_value = 10.0
 step = 0.25
 scrollable = false
 
+[node name="Images(1)" type="Sprite2D" parent="adrenalin" unique_id=307745583]
+position = Vector2(301.79205, 19.919306)
+scale = Vector2(1.3265718, -0.02612043)
+texture = ExtResource("3_0psdp")
+region_enabled = true
+region_rect = Rect2(64, 36, 456, 413)
+
+[node name="Screenshot20261207235929" type="Sprite2D" parent="adrenalin" unique_id=1497511269]
+position = Vector2(97.63861, 20.940807)
+scale = Vector2(0.11200463, 0.02961416)
+texture = ExtResource("3_xebtu")
+
 [node name="health" type="HSlider" parent="." unique_id=1338872704]
 layout_mode = 0
-offset_left = 180.0
-offset_top = 30.0
-offset_right = 780.0
-offset_bottom = 70.0
+offset_left = -24.07848
+offset_top = 219.45215
+offset_right = 575.9215
+offset_bottom = 259.45215
+rotation = -1.5707964
+scale = Vector2(0.2634809, 1.9257951)
 theme_override_icons/grabber = ExtResource("2_150fr")
 theme_override_icons/grabber_highlight = ExtResource("2_150fr")
 theme_override_styles/slider = SubResource("StyleBoxFlat_150fr")
@@ -71,6 +94,7 @@ tick_count = 11
 ticks_on_borders = true
 
 [node name="numbers" type="Label" parent="health" unique_id=1393967890]
+visible = false
 layout_mode = 0
 offset_left = -5.0
 offset_top = 39.65
@@ -80,6 +104,7 @@ text = " 0            1            2            3            4            5     
 vertical_alignment = 1
 
 [node name="11" type="Label" parent="health" unique_id=52320650]
+visible = false
 layout_mode = 0
 offset_left = 670.0
 offset_top = -5.0

@@ -11,7 +11,7 @@ size = Vector2(24, 24)
 collision_layer = 4
 collision_mask = 9
 script = ExtResource("1_68quk")
-damageAmmount = 1.0
+damageAmmount = 0.1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1126242333]
 shape = SubResource("RectangleShape2D_ac6mq")

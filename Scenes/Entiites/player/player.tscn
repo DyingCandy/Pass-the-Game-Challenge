@@ -24,13 +24,19 @@ texture = ExtResource("2_ac6mq")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2038033204]
 position = Vector2(0, 0.5)
-scale = Vector2(0.425, 0.425)
+scale = Vector2(0.42500004, 0.42500004)
 shape = SubResource("RectangleShape2D_11ei8")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1624391088]
 zoom = Vector2(1.53, 1.53)
 position_smoothing_enabled = true
 position_smoothing_speed = 10.0
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+drag_left_margin = 0.44
+drag_top_margin = 0.45
+drag_right_margin = 0.41
+drag_bottom_margin = 0.41
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=769943802]
 
