@@ -8,9 +8,14 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_11ei8"]
 size = Vector2(68, 67)
 
-[node name="Player" type="CharacterBody2D" unique_id=1002736312]
+[node name="Player" type="CharacterBody2D" unique_id=1002736312 groups=["player"]]
 collision_layer = 2
 script = ExtResource("1_mpuq8")
+bulletBaseSpeed = 500.0
+speedBuff = 100.0
+bulletSpeedBuff = 500.0
+speed11buff = 2.0
+bulletSpeed11buff = 2.0
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=1767440892]
 position = Vector2(0, 0.2875)
@@ -25,7 +30,7 @@ shape = SubResource("RectangleShape2D_11ei8")
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1624391088]
 zoom = Vector2(1.53, 1.53)
 position_smoothing_enabled = true
-position_smoothing_speed = 3.0
+position_smoothing_speed = 10.0
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=769943802]
 
@@ -33,10 +38,17 @@ position_smoothing_speed = 3.0
 
 [node name="Health Component" type="Node" parent="." unique_id=660130280]
 script = ExtResource("4_tnfut")
+maxHealth = 11
 
 [node name="Shoot" type="Timer" parent="." unique_id=310335112]
 wait_time = 0.5
 autostart = true
 
-[connection signal="stat_point_added" from="." to="CanvasLayer/Stat bar" method="_on_player_stat_point_added"]
+[node name="hit area" type="Area2D" parent="." unique_id=1968956390]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hit area" unique_id=1974763584]
+position = Vector2(0, 0.5)
+scale = Vector2(0.425, 0.425)
+shape = SubResource("RectangleShape2D_11ei8")
+
 [connection signal="timeout" from="Shoot" to="." method="_on_shoot_timeout"]

@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://b31sg5gwb08og"]
+
+[ext_resource type="Script" uid="uid://baflpiy4kgynu" path="res://Scenes/explotion.gd" id="1_173eh"]
+[ext_resource type="Texture2D" uid="uid://cika2sr6an818" path="res://icon.svg" id="2_jgbwx"]
+
+[node name="explotion" type="Node2D" unique_id=994715986]
+script = ExtResource("1_173eh")
+dammageAmount = 2.0
+radius = 60.0
+
+[node name="explotionTimer" type="Timer" parent="." unique_id=993537022]
+wait_time = 0.5
+one_shot = true
+autostart = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2056520183]
+modulate = Color(0.9560879, 0.42527333, 0.34645754, 1)
+z_index = -1
+texture = ExtResource("2_jgbwx")
+
+[connection signal="timeout" from="explotionTimer" to="." method="_on_explotion_timer_timeout"]

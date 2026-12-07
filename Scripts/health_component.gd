@@ -17,6 +17,5 @@ func takeDamage(amount : int) -> void:
 	
 	health = clampf(health - amount, 0, maxHealth)
 	health_changed.emit(health, maxHealth)
-	print("health" + str(health))
 	if health <= 0:
 		die.emit()

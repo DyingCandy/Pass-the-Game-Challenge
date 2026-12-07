@@ -1,38 +1,19 @@
 extends Control
 
 @onready var player: CharacterBody2D = $"../.."
+@onready var health : Node = $"../../Health Component"
 
-@onready var statpoint_boxes : Array = [$statpoints/statpoint1, $statpoints/statpoint2, $statpoints/statpoint3, $statpoints/statpoint4, $statpoints/statpoint5, $statpoints/statpoint6, $statpoints/statpoint7, $statpoints/statpoint8, $statpoints/statpoint9, $statpoints/statpoint10]
-var statpoint_box_number = 0
-@onready var statpoints: HBoxContainer = $statpoints
+var adrenalinAmount : float = 0
+@onready var healthBar    : HSlider = $health
+@onready var adrenalinBar : HSlider = $adrenalin
+@onready var eleventhNumber: Label = $"health/11"
 
-
-
-func _on_player_stat_point_added(shown_stat_points: int) -> void:
-	stat_box_fill_in()
-	statpoint_box_number = shown_stat_points
-	print("stat recieved")
-	if shown_stat_points == 11:
-		eleventh_panel()
+func _process(delta: float) -> void:
+	if health.health > 1: healthBar.value = health.health - 1
+	else:
+		healthBar.value = 0.25
+		adrenalinBar.size.x = 660
+	eleventhNumber.visible = health.health <= 1
 	
-	
-	
-
-func eleventh_panel():
-	#Add the eleventh panel
-	var panel_11 = Panel.new()
-	panel_11.custom_minimum_size = statpoint_boxes[0].custom_minimum_size
-	var style_box = statpoint_boxes[0].get_theme_stylebox("panel").duplicate()
-	style_box.bg_color = Color(0.691, 0.0, 0.0, 1.0)
-	panel_11.add_theme_stylebox_override("panel", style_box)
-	statpoint_boxes[0].get_parent().add_child(panel_11)
-	panel_11.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	player.to_the_max()
-
-
-func stat_box_fill_in():
-	var num_stat_box : Panel = statpoint_boxes.get(statpoint_box_number)
-	if num_stat_box:
-		var style_box = num_stat_box.get_theme_stylebox("panel").duplicate() as StyleBoxFlat
-		style_box.bg_color = Color(0.788, 0.447, 0.184, 1.0)
-		num_stat_box.add_theme_stylebox_override("panel", style_box)
+	adrenalinAmount = 12 - health.health
+	adrenalinBar.value = adrenalinAmount

@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://75nvji2ctyil" path="res://Scenes/Entiites/player/player.tscn" id="1_a02cp"]
 [ext_resource type="Script" uid="uid://cqradscg6icdp" path="res://Scripts/enemy_spawner.gd" id="2_go701"]
 [ext_resource type="Texture2D" uid="uid://c11285vomkxon" path="res://Assets/Tiles/Temporary Tiles/jame-gam-palette.webp" id="3_5a7ea"]
+[ext_resource type="PackedScene" uid="uid://b31sg5gwb08og" path="res://Scenes/explotion.tscn" id="3_8j60k"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8j60k"]
 resource_name = "Temporary Tileset"
@@ -206,11 +207,21 @@ sources/0 = SubResource("TileSetAtlasSource_fo5ed")
 [node name="World" type="Node2D" unique_id=1678339494]
 
 [node name="Player" parent="." unique_id=1002736312 instance=ExtResource("1_a02cp")]
+baseSpeed = 200.0
+baseShootSpeed = 1.0
+bulletBaseSpeed = 200.0
+bulletSpeedBuff = 300.0
+speed11buff = 15.0
+bulletSpeed11buff = 30.0
 
 [node name="enemy spawner" type="Node2D" parent="." unique_id=1736847107]
 script = ExtResource("2_go701")
+explotionScene = ExtResource("3_8j60k")
 
 [node name="spawn timer" type="Timer" parent="enemy spawner" unique_id=1652997613]
+autostart = true
+
+[node name="explotion spawner" type="Timer" parent="enemy spawner" unique_id=1336060168]
 autostart = true
 
 [node name="Tilemap" type="Node2D" parent="." unique_id=739903957]
@@ -225,3 +236,4 @@ tile_map_data = PackedByteArray("AADi/+z/AAABAAEAAADi/+3/AAABAAEAAADi/+7/AAABAAE
 tile_set = SubResource("TileSet_tsxsc")
 
 [connection signal="timeout" from="enemy spawner/spawn timer" to="enemy spawner" method="_on_spawn_timer_timeout"]
+[connection signal="timeout" from="enemy spawner/explotion spawner" to="enemy spawner" method="_on_explotion_spawner_timeout"]

@@ -1,46 +1,47 @@
 extends CharacterBody2D
 
-signal stat_point_added(shown_stat_points : int)
+@onready var statBar: Control = $"CanvasLayer/Stat bar"
 @onready var health_component: HealthComponent = $"Health Component"
 @onready var sprite: Sprite2D = $Sprite
 
+@export var baseSpeed : float = 400
+var movementSpeed = 0
 
+@export var baseShootSpeed : float = 0.5
 
-var speed = 400
-var movement_stat_points : float = 1
-var shown_stat_points : int = 0
-var bullet_stat_points : float = 1
-
-#Weapon stuff
-var bullet_speed = 2000
+@export var bulletBaseSpeed : float = 2000
+var bullet_speed = 0
 var bullet_scene : PackedScene = preload("res://Scenes/Entiites/player/bullet.tscn")
-@onready var shoot: Timer = $Shoot
+
+var timeToShoot = 0.0
+var shootTimer = 0.0
+
+@export_group("adrenalin buff")
+@export var speedBuff : float
+@export var bulletSpeedBuff : float
+@export var speed11buff : float
+@export var bulletSpeed11buff : float
 
 
 func _ready() -> void:
 	health_component.die.connect(on_death)
-	
 
 func _physics_process(delta):
-	#movement
+	adrenalinBuff()
+	
+	shootTimer -= delta
+	if shootTimer <= 0:
+		shootTimer += timeToShoot
+		fire()
+	
 	var direction = Input.get_vector("left", "right", "up", "down")
-	velocity = direction * speed * movement_stat_points
-	
-	
+	velocity = direction * movementSpeed
 	move_and_slide()
-	
-	
 	
 	if Input.is_action_just_pressed("damage player(debug)"):
 		hit(1)
-	
-	######################################################################################################
-	#This is purely for debugging final mechanic is meant to be XP based or something idk thats up to you
-	if Input.is_action_just_pressed("stat_add(debug)"): 
-		add_stat_point()
-	######################################################################################################
 
-func find_nearest_enemy(): #find the closest enemy, used for targeting
+func find_nearest_enemy():
 	var enemies = get_tree().get_nodes_in_group("enemies")
 	var nearest_enemy : Node = null
 	var min_distance_squared : float = INF
@@ -58,23 +59,15 @@ func find_nearest_enemy(): #find the closest enemy, used for targeting
 			
 	return nearest_enemy
 
-func to_the_max(): #When you hit the 11th stat level
-	movement_stat_points = 10
-	bullet_stat_points = 10
-
-
-func add_stat_point():
-		if shown_stat_points == 11:
-			to_the_max()
+func adrenalinBuff():
+		if statBar.adrenalinAmount == 11:
+			movementSpeed = baseSpeed * speed11buff
+			bullet_speed = bulletBaseSpeed * bulletSpeed11buff
 		else:
-			movement_stat_points += 0.3
-			bullet_stat_points += 0.05
-		print("stat ADDED")
-		shown_stat_points += 1
-		stat_point_added.emit(shown_stat_points)
-		shoot.wait_time /= bullet_stat_points
+			movementSpeed = statBar.adrenalinAmount * speedBuff + baseSpeed
+			bullet_speed  = statBar.adrenalinAmount * bulletSpeedBuff + bulletBaseSpeed
+		timeToShoot = baseShootSpeed / max(statBar.adrenalinAmount, 1)
 
-#Shooty stuff
 func fire():
 	var enemy = find_nearest_enemy()
 	if enemy == null:
@@ -87,19 +80,10 @@ func fire():
 	bullet.look_at(enemy.global_position)
 	var direction = global_position.direction_to(enemy.global_position)
 	bullet.linear_velocity = direction * bullet_speed
-	print("fire in the hole")
 
-
-func _on_shoot_timeout() -> void:
-	fire()
-
-######################################################################
-#Health stuff
 func hit(damage_amount: float) -> void:
 	health_component.takeDamage(damage_amount)
-	print("hit recieved" + str(damage_amount))
-	
 
 func on_death():
 	get_tree().reload_current_scene()
-######################################################################
+	print("YOU LOST YOU FOOL -cof 2026")
