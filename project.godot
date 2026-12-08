@@ -15,6 +15,10 @@ run/main_scene="res://Scenes/world.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[audio]
+
+buses/default_bus_layout="uid://req4gthy7a3a"
+
 [display]
 
 window/size/viewport_width=960
@@ -25,7 +29,7 @@ window/stretch/aspect="expand"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/copy_all_errors/plugin.cfg", "res://addons/godot_super-wakatime/plugin.cfg")
+enabled=PackedStringArray("res://addons/copy_all_errors/plugin.cfg", "res://addons/godot_animated_image/plugin.cfg", "res://addons/godot_super-wakatime/plugin.cfg")
 
 [global_group]
 
@@ -85,6 +89,8 @@ shoot={
 
 3d/physics_engine="Jolt Physics"
 common/physics_interpolation=true
+common/stretch/mode="viewport"
+common/size/mode=3
 
 [rendering]
 

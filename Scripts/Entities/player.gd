@@ -3,6 +3,7 @@ extends CharacterBody2D
 @onready var statBar: Control = $"CanvasLayer/Stat bar"
 @onready var health_component: HealthComponent = $"Health Component"
 @onready var sprite: Sprite2D = $Sprite
+@onready var shoot: AudioStreamPlayer2D = $AudioStreamPlayer2D
 
 @export var baseSpeed : float = 400
 var movementSpeed = 0
@@ -74,8 +75,7 @@ func adrenalinBuff():
 func fire():
 	var bullet = bullet_scene.instantiate()
 	get_tree().current_scene.add_child(bullet)
-	print("fire")
-
+	shoot.play()
 	bullet.global_position = global_position
 	var direction = global_position.direction_to(get_global_mouse_position())
 	bullet.look_at(get_global_mouse_position())

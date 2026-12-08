@@ -23,6 +23,7 @@ texture = ExtResource("1_iqn5j")
 
 [node name="Health Component" type="Node" parent="." unique_id=393457395]
 script = ExtResource("3_jow17")
+maxHealth = 3.0
 
 [node name="damage area" type="Area2D" parent="." unique_id=9752355]
 

@@ -4,7 +4,7 @@ class_name HealthComponent
 signal health_changed(health: float, maxHealth: float)
 signal die
 
-@export var maxHealth : float = 3.0
+@export var maxHealth : float = 12.0
 var health : float
 
 func _ready() -> void:

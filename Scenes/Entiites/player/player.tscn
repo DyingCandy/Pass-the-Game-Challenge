@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://cika2sr6an818" path="res://icon.svg" id="2_ac6mq"]
 [ext_resource type="PackedScene" uid="uid://bxnvlnxfsme0x" path="res://Scenes/UI/stat_bar.tscn" id="3_ac6mq"]
 [ext_resource type="Script" uid="uid://0byn1wgl7qgh" path="res://Scripts/health_component.gd" id="4_tnfut"]
+[ext_resource type="AudioStream" uid="uid://bsmvebo3ofo17" path="res://recording-71_BBCIOl0o.mp3" id="5_122yr"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_11ei8"]
 size = Vector2(68, 67)
@@ -44,7 +45,6 @@ drag_bottom_margin = 0.41
 
 [node name="Health Component" type="Node" parent="." unique_id=660130280]
 script = ExtResource("4_tnfut")
-maxHealth = 11
 
 [node name="Shoot" type="Timer" parent="." unique_id=310335112]
 wait_time = 0.5
@@ -56,5 +56,11 @@ autostart = true
 position = Vector2(0, 0.5)
 scale = Vector2(0.425, 0.425)
 shape = SubResource("RectangleShape2D_11ei8")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=2135112365]
+stream = ExtResource("5_122yr")
+volume_db = -3.143
+attenuation = 4.2870927
+panning_strength = 1.84
 
 [connection signal="timeout" from="Shoot" to="." method="_on_shoot_timeout"]
