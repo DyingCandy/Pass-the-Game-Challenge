@@ -21,15 +21,13 @@ buses/default_bus_layout="uid://req4gthy7a3a"
 
 [display]
 
-window/size/viewport_width=960
-window/size/viewport_height=540
-window/size/mode=2
+window/size/mode=1
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/copy_all_errors/plugin.cfg", "res://addons/godot_animated_image/plugin.cfg", "res://addons/godot_super-wakatime/plugin.cfg")
+enabled=PackedStringArray("res://addons/godot_animated_image/plugin.cfg", "res://addons/godot_super-wakatime/plugin.cfg")
 
 [global_group]
 

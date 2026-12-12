@@ -1,13 +1,90 @@
 [gd_scene format=3 uid="uid://75nvji2ctyil"]
 
 [ext_resource type="Script" uid="uid://7gyy4vcvt1xe" path="res://Scripts/Entities/player.gd" id="1_mpuq8"]
-[ext_resource type="Texture2D" uid="uid://cika2sr6an818" path="res://icon.svg" id="2_ac6mq"]
+[ext_resource type="Script" uid="uid://dcs2fxi8tw1mr" path="res://Scripts/camera_2d.gd" id="2_122yr"]
 [ext_resource type="PackedScene" uid="uid://bxnvlnxfsme0x" path="res://Scenes/UI/stat_bar.tscn" id="3_ac6mq"]
 [ext_resource type="Script" uid="uid://0byn1wgl7qgh" path="res://Scripts/health_component.gd" id="4_tnfut"]
 [ext_resource type="AudioStream" uid="uid://bsmvebo3ofo17" path="res://recording-71_BBCIOl0o.mp3" id="5_122yr"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_11ei8"]
-size = Vector2(68, 67)
+size = Vector2(32, 32)
+
+[sub_resource type="Animation" id="Animation_122yr"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.57254905, 0.70980394, 0.8627451, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ColorRect:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_apjvr"]
+resource_name = "Shoot"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.033333335, 0.13333334, 0.23333333, 0.4),
+"transitions": PackedFloat32Array(1.741101, 1, 1, 0.61557215, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(0.5, 2), Vector2(1.23, 0.51), Vector2(0.69, 1.31), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ColorRect:color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.57254905, 0.70980394, 0.8627451, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_jxlyj"]
+resource_name = "hitflash"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:color")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.06666667, 0.16666667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(0.57254905, 0.70980394, 0.8627451, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hgdpy"]
+_data = {
+&"RESET": SubResource("Animation_122yr"),
+&"Shoot": SubResource("Animation_apjvr"),
+&"hitflash": SubResource("Animation_jxlyj")
+}
 
 [node name="Player" type="CharacterBody2D" unique_id=1002736312 groups=["player"]]
 collision_layer = 2
@@ -18,26 +95,34 @@ bulletSpeedBuff = 500.0
 speed11buff = 2.0
 bulletSpeed11buff = 2.0
 
-[node name="Sprite" type="Sprite2D" parent="." unique_id=1767440892]
-position = Vector2(0, 0.2875)
-scale = Vector2(0.22524999, 0.22524999)
-texture = ExtResource("2_ac6mq")
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2017370600]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+color = Color(0.57254905, 0.70980394, 0.8627451, 1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2038033204]
-position = Vector2(0, 0.5)
-scale = Vector2(0.42500004, 0.42500004)
+visible = false
 shape = SubResource("RectangleShape2D_11ei8")
+debug_color = Color(0, 0.60038817, 0.70000815, 0)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1624391088]
-zoom = Vector2(1.53, 1.53)
 position_smoothing_enabled = true
 position_smoothing_speed = 10.0
-drag_horizontal_enabled = true
-drag_vertical_enabled = true
 drag_left_margin = 0.44
 drag_top_margin = 0.45
 drag_right_margin = 0.41
 drag_bottom_margin = 0.41
+script = ExtResource("2_122yr")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=769943802]
 
@@ -53,8 +138,7 @@ autostart = true
 [node name="hit area" type="Area2D" parent="." unique_id=1968956390]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="hit area" unique_id=1974763584]
-position = Vector2(0, 0.5)
-scale = Vector2(0.425, 0.425)
+visible = false
 shape = SubResource("RectangleShape2D_11ei8")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=2135112365]
@@ -62,5 +146,8 @@ stream = ExtResource("5_122yr")
 volume_db = -3.143
 attenuation = 4.2870927
 panning_strength = 1.84
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1510165423]
+libraries/ = SubResource("AnimationLibrary_hgdpy")
 
 [connection signal="timeout" from="Shoot" to="." method="_on_shoot_timeout"]

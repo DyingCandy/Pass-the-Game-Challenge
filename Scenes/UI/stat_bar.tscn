@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://f2qmksfn5xo1" path="res://Scripts/UI/stat_bar.gd" id="1_5o2oc"]
 [ext_resource type="Texture2D" uid="uid://yh4ux1inssbx" path="res://pixil-frame-0.png" id="2_150fr"]
 [ext_resource type="Texture2D" uid="uid://c6plg8v7mhthh" path="res://images (1).png" id="3_0psdp"]
-[ext_resource type="Texture2D" uid="uid://dtx8jfm8hibl2" path="res://Screenshot 2026-12-07 235929.png" id="3_xebtu"]
 [ext_resource type="Texture2D" uid="uid://dppltcuvu4unq" path="res://Untwwwitled (1).png" id="5_dj4kc"]
 [ext_resource type="Texture2D" uid="uid://b8q4m7t8e6v2" path="res://Unt111itled (1).png" id="5_htda1"]
 [ext_resource type="Texture2D" uid="uid://cjnkclrsktply" path="res://360_F_941219183_kv6nUrS34U8aHR1bmdZ2rQdQw1frDXSF.png" id="7_1l854"]
@@ -25,6 +24,9 @@ shadow_color = Color(0.68307734, 0.6830774, 0.68307734, 0.6)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dj4kc"]
 bg_color = Color(0.3882353, 0.15686275, 0.16862746, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_1l854"]
+load_path = "res://.godot/imported/Screenshot 2026-12-07 235929.png-64f694db6ec983db3488381e5fb8ac06.ctex"
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_150fr"]
 content_margin_top = 5.0
@@ -91,7 +93,7 @@ region_rect = Rect2(64, 36, 456, 413)
 [node name="Screenshot20261207235929" type="Sprite2D" parent="adrenalin" unique_id=1497511269]
 position = Vector2(110.95296, 20.430056)
 scale = Vector2(0.121203, 0.029301956)
-texture = ExtResource("3_xebtu")
+texture = SubResource("CompressedTexture2D_1l854")
 
 [node name="health" type="HSlider" parent="." unique_id=1338872704]
 layout_mode = 0

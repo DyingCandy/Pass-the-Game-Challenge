@@ -28,6 +28,8 @@ func spawn_explotion():
 	explotionInstnace.player = player
 	add_child(explotionInstnace)
 
+
+
 func _on_spawn_timer_timeout() -> void:
 	spawn_enemy()
 

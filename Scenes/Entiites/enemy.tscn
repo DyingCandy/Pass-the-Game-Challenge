@@ -5,7 +5,44 @@
 [ext_resource type="Script" uid="uid://0byn1wgl7qgh" path="res://Scripts/health_component.gd" id="3_jow17"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ac6mq"]
-size = Vector2(24, 24)
+size = Vector2(32, 32)
+
+[sub_resource type="Animation" id="Animation_jow17"]
+resource_name = "Flash"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(0.5647059, 0.3372549, 0.46666667, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_xe6kp"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.5647059, 0.3372549, 0.46666667, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7o84f"]
+_data = {
+&"Flash": SubResource("Animation_jow17"),
+&"RESET": SubResource("Animation_xe6kp")
+}
 
 [node name="Enemy" type="CharacterBody2D" unique_id=1806603444 groups=["enemies"]]
 collision_layer = 4
@@ -13,10 +50,26 @@ collision_mask = 9
 script = ExtResource("1_68quk")
 damageAmmount = 0.1
 
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1387573698]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+color = Color(0.5647059, 0.3372549, 0.46666667, 1)
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1126242333]
 shape = SubResource("RectangleShape2D_ac6mq")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=121456987]
+visible = false
 modulate = Color(1, 0.42941543, 0.36071888, 1)
 scale = Vector2(0.175, 0.175)
 texture = ExtResource("1_iqn5j")
@@ -31,6 +84,9 @@ maxHealth = 3.0
 scale = Vector2(1.1, 1.1)
 shape = SubResource("RectangleShape2D_ac6mq")
 debug_color = Color(0.9318987, 0.12823495, 0.5672966, 0.41960785)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2008894081]
+libraries/ = SubResource("AnimationLibrary_7o84f")
 
 [connection signal="area_entered" from="damage area" to="." method="_on_damage_area_area_entered"]
 [connection signal="body_entered" from="damage area" to="." method="_on_damage_area_body_entered"]
